@@ -1,0 +1,12 @@
+{
+  "lmStudio": {
+    "baseUrl": "http://localhost:1234/v1",
+    "model": "mistralai/ministral-3-14b-reasoning",
+    "apiKey": "lm-studio"
+  },
+  "tts": {
+    "baseUrl": "http://localhost:8200"
+  },
+  "filesDirectory": "../data/files",
+  "outputDirectory": "../data/output"
+}

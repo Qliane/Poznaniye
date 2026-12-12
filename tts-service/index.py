@@ -18,11 +18,15 @@ def main():
     save_parser.add_argument("--ref-text", required=True, help="Текст референсного аудио")
     save_parser.add_argument("--x-vector-only", action="store_true", help="Использовать только x-vector")
 
+    bake_parser = subparsers.add_parser("bake-voice", parents=[model_parser], help="Запечь сохранённый голос")
+    bake_parser.add_argument("--key", required=True, help="Ключ сохранённого голоса")
+
     # Синтез
     synth_parser = subparsers.add_parser("synthesize", parents=[model_parser], help="Синтезировать речь")
     synth_parser.add_argument("--key", required=True, help="Ключ голоса")
     synth_parser.add_argument("--text", required=True, help="Текст для озвучки (может содержать <break time=\"500\"/>)")
     synth_parser.add_argument("--output", required=True, help="Путь для сохранения WAV")
+    synth_parser.add_argument("--language", default="Auto", help="Язык синтеза (по умолчанию Auto)")
     synth_parser.add_argument("--max-new-tokens", type=int, default=2048)
     synth_parser.add_argument("--do-sample", type=bool, default=True)
     synth_parser.add_argument("--top-k", type=int, default=10)
@@ -66,6 +70,9 @@ def main():
             x_vector_only_mode=args.x_vector_only
         )
         print(f"Голос '{args.key}' сохранён.")
+    elif args.command == "bake-voice":
+        result = engine.bake_voice(args.key)
+        print(f"Голос '{args.key}' запечён для модели {result['model_size']}.")
     elif args.command == "synthesize":
         gen_kwargs = dict(
             max_new_tokens=args.max_new_tokens,
@@ -79,7 +86,7 @@ def main():
             subtalker_top_p=args.subtalker_top_p,
             subtalker_temperature=args.subtalker_temperature,
         )
-        audio, sr = engine.synthesize(args.text, args.key, **gen_kwargs)
+        audio, sr = engine.synthesize(args.text, args.key, language=args.language, **gen_kwargs)
         sf.write(args.output, audio, sr)
         print(f"Аудио сохранено в {args.output}")
 

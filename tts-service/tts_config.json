@@ -1,0 +1,9 @@
+{
+  "model_name": "base",
+  "model_size": "0.6B",
+  "model_path": "W:\\Documents\\MyProjects\\Qwen-tts\\models\\Qwen3-TTS-12Hz-0.6B-Base",
+  "device": "cuda:0",
+  "voice_store_dir": "voices",
+  "dtype": "bfloat16",
+  "attn_implementation": "flash_attention_2"
+}
